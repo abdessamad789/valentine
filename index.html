@@ -56,8 +56,8 @@
 
   #no {
     background: #ccc;
-    position: fixed;
     transition: left 0.35s ease, top 0.35s ease;
+    /* pas de position fixed par défaut, reste dans le flex container au départ */
   }
 
   /* Image AU PREMIER PLAN */
@@ -106,8 +106,10 @@
     const dy = e.clientY - (rect.top + rect.height / 2);
     const distance = Math.hypot(dx, dy);
 
-    // 🔴 si le curseur s'approche
+    // 🔴 Si le curseur s'approche, déplacer le bouton Non
     if (distance < 120) {
+      noBtn.style.position = "fixed"; // passe en fixed pour bouger librement
+
       const moveX = dx > 0 ? -180 : 180;
       const moveY = dy > 0 ? -120 : 120;
 
@@ -121,7 +123,7 @@
       noBtn.style.top = y + "px";
     }
 
-    // ⏱️ après 10 secondes
+    // ⏱️ Après 8 secondes, afficher popup si pas cliqué
     const elapsed = (Date.now() - startTime) / 1000;
     if (elapsed >= 8 && !popupShown) {
       popupShown = true;
@@ -129,11 +131,12 @@
 
       setTimeout(() => {
         img.style.display = "none";
-        noBtn.remove(); // ❌ NON supprimé
+        noBtn.remove(); // supprime le bouton NON
       }, 5000);
     }
   });
 
+  // 🔴 Redirection vers yes.html quand Oui cliqué
   yesBtn.onclick = () => {
     window.location.href = "yes.html";
   };
