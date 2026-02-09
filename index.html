@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Will you be my Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+
+  h1 {
+    color: #e63963;
+    margin-bottom: 30px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  button {
+    padding: 14px 36px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+    transition: transform 0.2s ease;
+  }
+
+  #yes:hover {
+    transform: scale(1.1);
+  }
+
+  #no {
+    background: #ccc;
+    position: fixed;
+    transition: left 0.35s ease, top 0.35s ease;
+  }
+
+  /* Image AU PREMIER PLAN */
+  #popupImage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    border-radius: 20px;
+    display: none;
+    z-index: 9999; /* premier plan */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    animation: pop 0.6s ease;
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<img id="popupImage" src="non.jpeg" alt="Surprise">
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <div class="buttons">
+    <button id="yes">Oui 💘</button>
+    <button id="no">Non 😏</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const img = document.getElementById("popupImage");
+
+  const startTime = Date.now();
+  let popupShown = false;
+
+  document.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const distance = Math.hypot(dx, dy);
+
+    // 🔴 si le curseur s'approche
+    if (distance < 120) {
+      const moveX = dx > 0 ? -180 : 180;
+      const moveY = dy > 0 ? -120 : 120;
+
+      let x = rect.left + moveX;
+      let y = rect.top + moveY;
+
+      x = Math.max(0, Math.min(window.innerWidth - rect.width, x));
+      y = Math.max(0, Math.min(window.innerHeight - rect.height, y));
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // ⏱️ après 10 secondes
+    const elapsed = (Date.now() - startTime) / 1000;
+    if (elapsed >= 8 && !popupShown) {
+      popupShown = true;
+      img.style.display = "block";
+
+      setTimeout(() => {
+        img.style.display = "none";
+        noBtn.remove(); // ❌ NON supprimé
+      }, 5000);
+    }
+  });
+
+  yesBtn.onclick = () => {
+    window.location.href = "yes.html";
+  };
+</script>
+
+</body>
+</html>

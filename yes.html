@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine 💐</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #fff0f5, #ff9aa2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1 {
+    color: #a4133c;
+    margin-bottom: 20px;
+  }
+
+  svg path {
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    animation: draw 3s ease forwards;
+  }
+
+  .rose {
+    fill: url(#roseGradient);
+    stroke: #9b0d2c;
+    stroke-width: 2.5;
+  }
+
+  .petal-inner {
+    fill: #ff758f;
+    stroke: #b11226;
+    stroke-width: 2;
+  }
+
+  .stem {
+    fill: none;
+    stroke: #2d6a4f;
+    stroke-width: 3;
+  }
+
+  .leaf-green {
+    fill: #52b788;
+    stroke: #40916c;
+    stroke-width: 2;
+  }
+
+  .leaf-red {
+    fill: #d62828;
+    stroke: #9b0d2c;
+    stroke-width: 2;
+  }
+
+  svg path:nth-child(n) {
+    animation-delay: calc(var(--i) * 0.25s);
+  }
+
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .kiss {
+    margin-top: 30px;
+    font-size: 52px;
+    opacity: 0;
+    animation: kiss 1.6s ease forwards;
+    animation-delay: 6s;
+  }
+
+  @keyframes kiss {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1.4); }
+  }
+</style>
+</head>
+<body>
+
+<h1>For My Valentine 💖</h1>
+
+<svg width="460" height="560" viewBox="0 0 460 560">
+
+  <!-- 🎨 Dégradé pétales -->
+  <defs>
+    <radialGradient id="roseGradient" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ff8fab"/>
+      <stop offset="70%" stop-color="#e63946"/>
+      <stop offset="100%" stop-color="#9b0d2c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 🌿 Tiges -->
+  <path class="stem" style="--i:1" d="M230 560 C220 420 200 300 215 210"/>
+  <path class="stem" style="--i:2" d="M230 560 C240 420 270 300 260 210"/>
+  <path class="stem" style="--i:3" d="M230 560 C210 420 170 300 185 220"/>
+  <path class="stem" style="--i:4" d="M230 560 C250 420 310 300 295 220"/>
+  <path class="stem" style="--i:5" d="M230 560 C195 420 130 300 150 230"/>
+
+  <!-- 🍃 Feuilles vertes bas -->
+  <path class="leaf-green" style="--i:6" d="M190 360 C140 340 130 380 180 395"/>
+  <path class="leaf-green" style="--i:7" d="M270 360 C320 340 330 380 280 395"/>
+
+  <!-- 🍁 Feuilles rouges HAUT -->
+  <path class="leaf-red" style="--i:8" d="M200 200 C160 170 150 210 190 225"/>
+  <path class="leaf-red" style="--i:9" d="M260 200 C300 170 310 210 270 225"/>
+
+  <!-- 🌹 Roses -->
+  <path class="rose" style="--i:10"
+    d="M215 210
+       C190 185 195 150 225 160
+       C255 150 260 185 235 210
+       C250 230 200 230 215 210"/>
+
+  <path class="petal-inner" style="--i:11"
+    d="M215 205
+       C205 190 210 175 220 180
+       C230 175 235 190 225 205"/>
+
+  <path class="rose" style="--i:12"
+    d="M260 210
+       C235 185 240 150 270 160
+       C300 150 305 185 280 210
+       C295 230 245 230 260 210"/>
+
+  <path class="rose" style="--i:13"
+    d="M185 220
+       C160 195 165 160 195 170
+       C225 160 230 195 205 220
+       C220 240 170 240 185 220"/>
+
+  <path class="rose" style="--i:14"
+    d="M295 220
+       C270 195 275 160 305 170
+       C335 160 340 195 315 220
+       C330 240 280 240 295 220"/>
+
+  <path class="rose" style="--i:15"
+    d="M150 230
+       C125 205 130 170 160 180
+       C190 170 195 205 170 230
+       C185 250 135 250 150 230"/>
+
+</svg>
+
+<div class="kiss">💋</div>
+
+</body>
+</html>
